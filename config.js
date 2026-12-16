@@ -1,0 +1,2 @@
+export const CFG={apiKey:"AIzaSyD0OBHDUtNPX_N4vFEzQcTqb0vbeU6nAYA",authDomain:"fundly-4dbec.firebaseapp.com",projectId:"fundly-4dbec",appId:"1:836612183914:web:0b9e8de47dcff47d003713"};
+export const OWNER_EMAIL="smpc,neri@gmail.com";
