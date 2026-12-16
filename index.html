@@ -31,7 +31,20 @@ label{display:block;font-size:12px;color:var(--mu);margin:10px 0 4px}
 input,select{width:100%;padding:11px;border-radius:12px;border:1px solid var(--bd);background:var(--ib);color:var(--tx);font:inherit}
 .warn{border-color:var(--rd);background:rgba(255,107,129,.1)}
 .bar{height:8px;border-radius:6px;background:var(--bd);overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}.tag{font-size:11px;padding:2px 8px;border-radius:10px;border:1px solid var(--bd)}
-.toast{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:var(--sh);border:1px solid var(--ac);padding:10px 14px;border-radius:14px;z-index:20;max-width:90%}</style></head><body>
+.toast{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:var(--sh);border:1px solid var(--ac);padding:10px 14px;border-radius:14px;z-index:20;max-width:90%}#land{display:none;position:fixed;inset:0;z-index:30;overflow:auto;background:radial-gradient(120% 60% at 80% 0,var(--g1) 0,var(--bg) 60%);padding:calc(28px + env(safe-area-inset-top,0px)) 20px 40px}
+body[data-a=wait] #land,body[data-a=out] #land{display:block}.lw{max-width:420px;margin:auto}body[data-a=wait] #lbox,body[data-a=out] #lwait{display:none}
+.lf{margin:12px 0 18px 18px;color:var(--mu);line-height:1.8}.gbtn{width:100%;background:#fff;color:#222;border:0;border-radius:14px;padding:13px;font:600 15px inherit}
+</style></head><body data-a="wait">
+<div id="land"><div class="lw"><p id="lwait" class="mu" style="text-align:center;margin-top:40vh">Loading Fundly…</p>
+<div id="lbox"><div style="font-size:46px;margin-top:20px">💸</div><h1 style="font-size:36px">Fundly</h1>
+<p class="mu">Split bills with friends. Track your money.</p>
+<ul class="lf"><li>Add friends with a QR code</li><li>Tag friends on the bills you paid for</li><li>They accept and pay, you confirm</li><li>Track your salary and businesses</li></ul>
+<button class="gbtn" onclick="fbGoogle()"><b style="color:#4285F4">G</b>&nbsp; Continue with Google</button>
+<p class="mu" style="text-align:center;margin:14px 0 0">or use your email</p>
+<label>Your name (new accounts only)</label><input id="g_n" autocomplete="name">
+<label>Email</label><input id="g_e" type="email" autocomplete="username"><label>Password</label><input id="g_p" type="password" autocomplete="current-password">
+<p id="g_m" class="out"></p><div class="row" style="margin-top:8px"><button class="btn p" onclick="fbIn('g')">Sign in</button><button class="btn" onclick="fbUp('g')">Create account</button></div>
+<p class="mu" style="text-align:center;margin-top:14px"><u style="cursor:pointer" onclick="fbReset('g')">Forgot password?</u></p></div></div></div>
 <div id="app"></div><nav id="nav"></nav><div id="sheet"></div>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script>
@@ -233,25 +246,25 @@ applyTheme();render();checkDues();setInterval(checkDues,6e4);initDB();
 </script><script type="module">
 import {CFG,OWNER_EMAIL} from './config.js';
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-if(!CFG.apiKey.startsWith('PASTE')){
+if(CFG.apiKey.startsWith('PASTE'))document.body.dataset.a='in';else try{
 const V='https://www.gstatic.com/firebasejs/10.12.2/';
 const {initializeApp}=await import(V+'firebase-app.js');
-const {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut}=await import(V+'firebase-auth.js');
+const {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut,GoogleAuthProvider,signInWithPopup,sendPasswordResetEmail}=await import(V+'firebase-auth.js');
 const {getFirestore,doc,setDoc,getDoc,updateDoc,collection,onSnapshot,query,where,writeBatch}=await import(V+'firebase-firestore.js');
 const app=initializeApp(CFG),auth=getAuth(app),fs=getFirestore(app);let unsubs=[];
-const go=f=>f(auth,$('#l_e').value.trim().toLowerCase(),$('#l_p').value).catch(e=>{$('#l_m').textContent=String(e.code||e).replace('auth/','').replace(/-/g,' ')});
-window.fbIn=()=>go(signInWithEmailAndPassword);
-window.fbUp=()=>{const n=$('#l_n').value.trim();if(!n){$('#l_m').textContent='Enter your name first';return}window.pendName=n;go(createUserWithEmailAndPassword)};
+const msg=(p,e)=>{$('#'+p+'_m').textContent=String(e.code||e).replace('auth/','').replace(/-/g,' ')};const go=(f,p)=>f(auth,$('#'+p+'_e').value.trim().toLowerCase(),$('#'+p+'_p').value).catch(e=>msg(p,e));
+window.fbIn=(p='l')=>go(signInWithEmailAndPassword,p);
+window.fbUp=(p='l')=>{const n=$('#'+p+'_n').value.trim();if(!n){$('#'+p+'_m').textContent='Enter your name first';return}window.pendName=n;go(createUserWithEmailAndPassword,p)};window.fbGoogle=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>msg('g',e));window.fbReset=p=>{const m=$('#'+p+'_e').value.trim();if(!m){$('#'+p+'_m').textContent='Enter your email first';return}sendPasswordResetEmail(auth,m).then(()=>{$('#'+p+'_m').textContent='Reset email sent. Check your inbox.'}).catch(e=>msg(p,e))};
 window.fbOut=()=>signOut(auth);
 window.fbSet=(k,st)=>updateDoc(doc(fs,'shares',k),{status:st});
 window.fbSplit=async rows=>{const b=writeBatch(fs);rows.forEach(r=>b.set(doc(fs,'shares',r.key),r));await b.commit()};
 window.fbAddFriend=async c=>{if(!ME||c==ME.uid)throw 0;const p=await getDoc(doc(fs,'users',c));if(!p.exists())throw 0;const id=[ME.uid,c].sort().join('_'),r=doc(fs,'friendships',id);
 if(!(await getDoc(r)).exists())await setDoc(r,{members:[ME.uid,c],names:{[ME.uid]:ME.name,[c]:p.data().name}});return p.data().name};
 onAuthStateChanged(auth,async u=>{unsubs.forEach(f=>f());unsubs=[];
-if(!u){DB=null;own=false;ME=null;pn=[];sh=[];fr=[];window.FBU='';render();return}
+if(!u){DB=null;own=false;ME=null;pn=[];sh=[];fr=[];window.FBU='';document.body.dataset.a='out';render();return}
 const ur=doc(fs,'users',u.uid);let ps=await getDoc(ur);
-if(!ps.exists()){await setDoc(ur,{uid:u.uid,name:window.pendName||u.email.split('@')[0]});ps=await getDoc(ur)}
-ME=ps.data();window.FBU=u.email;own=u.email.toLowerCase()==OWNER_EMAIL.toLowerCase();
+if(!ps.exists()){await setDoc(ur,{uid:u.uid,name:window.pendName||u.displayName||u.email.split('@')[0]});ps=await getDoc(ur)}
+ME=ps.data();document.body.dataset.a='in';window.FBU=u.email;own=u.email.toLowerCase()==OWNER_EMAIL.toLowerCase();
 DB={doc:p=>{const id=p.split('/')[1];return{set:o=>setDoc(doc(fs,'pn',id),o)}},collection:()=>({onSnapshot:(cb,er)=>onSnapshot(collection(fs,'pn'),s=>cb({docs:s.docs.map(d=>({data:()=>d.data()}))}),er)})};
 unsubs.push(DB.collection('pn').onSnapshot(s=>{pn=s.docs.map(d=>d.data()).sort((a,b)=>b.id-a.id);if(view=='partner')render()},()=>{}));
 const M={p:[],d:[]},seen={};
@@ -263,6 +276,6 @@ if(k=='p'&&c.type=='modified'){if(x.status=='paid')toast(x.debtorName+' paid '+P
 seen[k]=1;render()},()=>{});
 unsubs.push(lsn('p','payerId'),lsn('d','debtorId'));
 unsubs.push(onSnapshot(query(collection(fs,'friendships'),where('members','array-contains',u.uid)),s=>{fr=s.docs.map(d=>d.data());render()},()=>{}));
-render()})}
+render()})}catch(e){document.body.dataset.a='in'}
 </script>
 </body></html>
