@@ -13,6 +13,10 @@ service cloud.firestore {
         && request.resource.data.status in ['received','paid']);
       allow delete: if false;
     }
+    // Your own records. Only you can read or change them.
+    match /books/{uid}/c/{part} {
+      allow read, write: if signed() && request.auth.uid == uid;
+    }
     match /users/{uid} {
       allow read: if signed();
       allow create, update: if request.auth.uid == uid;

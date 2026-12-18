@@ -12,3 +12,6 @@
 2. Open your business account > Partner > + Add partner, then pick the partner or scan the QR.
 3. Tap + Share profit or + Tag a bill, choose a shortcut, type the total, adjust the share, then Send tag.
 4. Your partner confirms in Friends & shared bills > Partner. Bills stay in their Dues until paid, then you confirm the payment.
+
+## Records sync
+Income, expenses, dues, credit and accounts are saved to the signed-in account (Firestore `books`), so they appear on every device. The line at the top of the Accounts screen shows the status. First open the app on the device that already has your records so they upload.

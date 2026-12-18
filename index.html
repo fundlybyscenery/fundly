@@ -85,9 +85,41 @@ const $=s=>document.querySelector(s);
 const P=n=>'₱'+Number(n||0).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2});
 const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
 const daysTo=d=>Math.round((new Date(d)-new Date(today()))/864e5);
-let S;try{S=JSON.parse(localStorage.getItem('mfh'))}catch(e){}
-S=S||{tx:[],dues:[],seen:{}};S.cr=S.cr||[];S.cp=S.cp||[];S.ac=S.ac||[];S.ac.forEach(a=>{if(!a.type)a.type=a.id=='salary'?'personal':'business'});
-const save=()=>{try{localStorage.setItem('mfh',JSON.stringify(S))}catch(e){}};
+/* ---------- records: kept on this device per user, and synced to the user's Fundly account ---------- */
+const LS={get:k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+let S,UIDK=LS.get('mfh_last'),BASE={},SY='wait',pushT=0,pushing=false,again=false,LIVE=false;
+function norm(s){s=s&&typeof s=='object'?s:{};['tx','dues','cr','cp','ac'].forEach(k=>{if(!Array.isArray(s[k]))s[k]=[];const u=new Set();s[k].forEach(x=>{if(k!='ac')while(u.has(x.id))x.id++;u.add(x.id)})});s.seen=s.seen||{};s.ac.forEach(a=>{if(!a.type)a.type=a.id=='salary'?'personal':'business'});return s}
+S=norm(LS.get(UIDK?'mfh_'+UIDK:'mfh'));if(UIDK)BASE=LS.get('mfh_b_'+UIDK)||{};
+const save=()=>{LS.set(UIDK?'mfh_'+UIDK:'mfh',S);if(UIDK){clearTimeout(pushT);pushT=setTimeout(push,250)}};
+/* called at sign in. Records made before this update belong to the first user who signs in on this device. */
+function setUser(u){clearTimeout(pushT);UIDK=u;SY='wait';LIVE=false;pushing=false;LS.set('mfh_last',u);let s=LS.get('mfh_'+u);if(!s&&!LS.get('mfh_claim')){s=LS.get('mfh');LS.set('mfh_claim',u)}
+S=norm(s);BASE=LS.get('mfh_b_'+u)||{};LS.set('mfh_'+u,S);acct='combined';applyTheme()}
+function noUser(){clearTimeout(pushT);UIDK=null;LS.del('mfh_last');S=norm(null);BASE={};SY='wait';LIVE=false;acct='combined';view='accounts'}
+const CFGK=['ptpl','ptAcc'];
+function flat(){const m={};['tx','dues','cr','cp','ac'].forEach(k=>S[k].forEach(x=>m[k+':'+x.id]=JSON.stringify(x)));CFGK.forEach(k=>{if(S[k])m['cfg:'+k]=JSON.stringify(S[k])});return m}
+const chunk=k=>{if(!k.startsWith('tx:'))return'main';const d=new Date(+k.slice(3));return isNaN(d)?'tx-other':'tx-'+d.toISOString().slice(0,7)};
+function diff(a,b){const o={};Object.keys(a).forEach(k=>{if(a[k]!==b[k])o[k]=a[k]});Object.keys(b).forEach(k=>{if(!(k in a))o[k]=null});return o}
+async function push(){if(!UIDK||!window.fbBook||!LIVE)return;if(pushing){again=true;return}const d=diff(flat(),BASE),ks=Object.keys(d);
+if(!navigator.onLine){if(ks.length){SY='off';sysPaint()}return}if(!ks.length){if(SY=='off'){SY='ok';sysPaint()}return}
+const G={},u=UIDK;ks.forEach(k=>{const c=chunk(k);(G[c]=G[c]||{})[k]=d[k]});SY='sync';pushing=true;again=false;sysPaint();
+try{await fbBook(G);if(u==UIDK)SY='ok'}catch(e){if(u==UIDK){SY=e&&e.code=='permission-denied'?'err':'off';setTimeout(push,30000)}again=false}finally{pushing=false;sysPaint()}if(again)push()}
+/* three-way merge: what changed here wins, everything else follows the account */
+function pull(R){const first=!Object.keys(BASE).length;if(first)sameNames(R);const L=flat(),M={...R};
+Object.entries(diff(L,BASE)).forEach(([k,v])=>{if(v===null)delete M[k];else M[k]=v});
+const N={tx:[],dues:[],cr:[],cp:[],ac:[]};Object.keys(M).forEach(k=>{const i=k.indexOf(':'),t=k.slice(0,i);let v;try{v=JSON.parse(M[k])}catch(e){return}if(N[t])N[t].push(v);else if(CFGK.includes(k.slice(4)))S[k.slice(4)]=v});
+CFGK.forEach(k=>{if(!(('cfg:'+k) in M))delete S[k]});
+const n=x=>+String(x.id).replace(/\D/g,'')||0;Object.keys(N).forEach(k=>{S[k]=N[k].sort((a,b)=>n(a)-n(b))});
+BASE=R;LS.set('mfh_b_'+UIDK,R);LS.set('mfh_'+UIDK,S);if(acct!='combined'&&!S.ac.some(a=>a.id==acct)){acct='combined';view='accounts'}
+const bad=SY=='err';if(!bad){SY='ok';LIVE=true;push()}render()}
+/* first sync of a device: the same account or credit line made on two devices becomes one */
+function sameNames(R){const rm=(t,same,fix)=>{const r=Object.keys(R).filter(k=>k.startsWith(t+':')).map(k=>JSON.parse(R[k]));S[t]=S[t].filter(x=>{if(r.some(y=>y.id==x.id))return true;const m=r.find(y=>same(x,y));if(!m)return true;fix(x.id,m.id);return false})},eq=(a,b)=>String(a).trim().toLowerCase()==String(b).trim().toLowerCase();
+rm('ac',(x,y)=>x.type==y.type&&eq(x.name,y.name),(a,b)=>{[S.tx,S.dues,S.cp].forEach(l=>l.forEach(t=>{if(t.acct==a)t.acct=b}));(S.ptpl||[]).forEach(t=>{if(t.fa==a)t.fa=b});Object.keys(S.ptAcc||{}).forEach(k=>{if(S.ptAcc[k]==a)S.ptAcc[k]=b})});
+rm('cr',(x,y)=>eq(x.name,y.name),(a,b)=>S.cp.forEach(p=>{if(p.cid==a)p.cid=b}))}
+const SYT={wait:'☁ Loading your records…',sync:'☁ Saving to your account…',ok:'☁ Saved to your account ✓',off:'⚠ Offline. Saved on this device, will sync later.',err:'⚠ Not saved to your account yet. In Firebase, open Firestore Database, then Rules, paste the new firestore.rules and tap Publish.'};
+const sysLine=()=>`<p id="sys" class="${SY=='err'||SY=='off'?'out':'mu'}" style="font-size:12px;margin:6px 0 10px">${SYT[SY]}</p>`;
+function sysPaint(){const e=$('#sys');if(e)e.outerHTML=sysLine()}
+window.addEventListener('online',()=>push());
+window.addEventListener('offline',()=>push());
 let view='accounts',acct='combined',rep='monthly',mo=today().slice(0,7);
 const INC=['Salary','Store sales','Internet shop','Piso WiFi','Other business','Partner reimbursement','Split reimbursement','Other income'];
 const EXP=['Food','Transportation','Shopping','Utilities','Household','Loan / Credit card','Insurance','Subscription','Business operating','Rent','Electricity','Internet','Partner share','Split bill','Bill paid (split)','Other'];
@@ -102,7 +134,7 @@ return `<div class="card row sp ${n<=3?'warn':''}"><div><b>${esc(d.name)}</b><br
 function render(){
 const a=F(),inc=sum(a,'income'),ex=sum(a,'expense'),m=mo,am=a.filter(t=>t.date.startsWith(m));
 const dues=S.dues.filter(d=>acct=='combined'||d.acct==acct).sort((x,y)=>x.due<y.due?-1:1);let h='';
-if(view=='accounts'){h=accView()}else if(view=='home'){
+if(view=='accounts'){h=sysLine()+accView()}else if(view=='home'){
 const mi=sum(am,'income'),me=sum(am,'expense'),pct=mi?Math.min(100,me/mi*100):(me?100:0);
 h=`${monthBar()}<div class="sc">Summary</div><div class="sum3"><div><small>BALANCE</small><b>${P(inc-ex)}</b></div><div><small>INCOME</small><b>${P(mi)}</b></div><div><small>EXPENSES</small><b>${P(me)}</b></div></div><div class="stripe"><i style="width:${pct}%;--c:var(--rd)"></i><i style="width:${100-pct}%;--c:var(--in)"></i></div><p class="mu" style="text-align:center;margin:0 0 6px"><b class="${mi-me<0?'out':'in'}">${P(Math.abs(mi-me))}</b> ${mi-me<0?'over':'left off'} ${P(mi)}</p><div class="sc">Income</div>${catList(am,'income')}<div class="sc">Expenses</div>${catList(am,'expense')}${credCard()}<div class="sc">Dues</div>${credDueCards(45)}${dues.slice(0,3).map(dueRow).join('')||(credDueCards(45)?'':'<p class="mu">No dues yet.</p>')}`}
 else if(view=='income'||view=='expense'){const ty=view;const l=am.filter(t=>t.type==ty).sort((x,y)=>y.date<x.date?-1:1);
@@ -508,7 +540,7 @@ if(CFG.apiKey.startsWith('PASTE'))document.body.dataset.a='in';else try{
 const V='https://www.gstatic.com/firebasejs/10.12.2/';
 const {initializeApp}=await import(V+'firebase-app.js');
 const {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut,GoogleAuthProvider,signInWithPopup,sendPasswordResetEmail}=await import(V+'firebase-auth.js');
-const {getFirestore,doc,setDoc,getDoc,updateDoc,collection,onSnapshot,query,where,writeBatch,deleteDoc}=await import(V+'firebase-firestore.js');
+const {getFirestore,doc,setDoc,getDoc,updateDoc,collection,onSnapshot,query,where,writeBatch,deleteDoc,deleteField}=await import(V+'firebase-firestore.js');
 const app=initializeApp(CFG),auth=getAuth(app),fs=getFirestore(app);let unsubs=[];
 const msg=(p,e)=>{$('#'+p+'_m').textContent=String(e.code||e).replace('auth/','').replace(/-/g,' ')};const go=(f,p)=>f(auth,$('#'+p+'_e').value.trim().toLowerCase(),$('#'+p+'_p').value).catch(e=>msg(p,e));
 window.fbIn=(p='l')=>go(signInWithEmailAndPassword,p);
@@ -521,10 +553,12 @@ window.fbUname=v=>updateDoc(doc(fs,'users',ME.uid),{username:v});
 window.fbAddFriend=async c=>{if(!ME||c==ME.uid)throw 0;const p=await getDoc(doc(fs,'users',c));if(!p.exists())throw 0;const id=[ME.uid,c].sort().join('_'),r=doc(fs,'friendships',id);
 if(!(await getDoc(r)).exists())await setDoc(r,{members:[ME.uid,c],names:{[ME.uid]:ME.name,[c]:p.data().name}});return p.data().name};
 onAuthStateChanged(auth,async u=>{unsubs.forEach(f=>f());unsubs=[];
-if(!u){DB=null;own=false;ME=null;pn=[];sh=[];fr=[];pt=[];ptErr=false;UN={};window.FBU='';document.body.dataset.a='out';render();return}
-const ur=doc(fs,'users',u.uid);let ps=await getDoc(ur);
+if(!u){window.fbBook=null;noUser();DB=null;own=false;ME=null;pn=[];sh=[];fr=[];pt=[];ptErr=false;UN={};window.FBU='';document.body.dataset.a='out';render();return}
+window.fbBook=null;setUser(u.uid);document.body.dataset.a='in';render();const ur=doc(fs,'users',u.uid);let ps=await getDoc(ur);
 if(!ps.exists()){await setDoc(ur,{uid:u.uid,name:window.pendName||u.displayName||u.email.split('@')[0]});ps=await getDoc(ur)}
 ME=ps.data();if(ME.username)UN[ME.uid]=ME.username;document.body.dataset.a='in';window.FBU=u.email;own=u.email.toLowerCase()==OWNER_EMAIL.toLowerCase();
+window.fbBook=G=>{const b=writeBatch(fs);Object.keys(G).forEach(c=>{const i={};Object.keys(G[c]).forEach(k=>i[k]=G[c][k]===null?deleteField():G[c][k]);b.set(doc(fs,'books',u.uid,'c',c),{i},{merge:true})});return b.commit()};
+const me=u.uid,lb=()=>{if(UIDK!=me)return;unsubs.push(onSnapshot(collection(fs,'books',me,'c'),{includeMetadataChanges:true},s=>{if(UIDK!=me||s.metadata.fromCache||s.metadata.hasPendingWrites)return;const m={};s.docs.forEach(d=>Object.assign(m,d.data().i||{}));if(!LIVE)SY='sync';pull(m)},e=>{if(UIDK!=me)return;LIVE=false;SY=e&&e.code=='permission-denied'?'err':'off';sysPaint();setTimeout(lb,20000)}))};lb();
 DB={doc:p=>{const id=p.split('/')[1];return{set:o=>setDoc(doc(fs,'pn',id),o)}},collection:()=>({onSnapshot:(cb,er)=>onSnapshot(collection(fs,'pn'),s=>cb({docs:s.docs.map(d=>({data:()=>d.data()}))}),er)})};
 unsubs.push(DB.collection('pn').onSnapshot(s=>{pn=s.docs.map(d=>d.data()).sort((a,b)=>b.id-a.id);if(view=='partner'||view=='ptn')render()},()=>{}));
 const M={p:[],d:[]},seen={};
