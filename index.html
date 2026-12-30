@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>Fundly</title>
+<html lang="en"><head><meta charset="utf-8"><title>TallyTabby</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Mrs+Saint+Delafield&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet"><meta name="theme-color" content="#fbf8f4"><meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="TallyTabby"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Mrs+Saint+Delafield&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet"><meta name="theme-color" content="#fbf8f4"><meta name="mobile-web-app-capable" content="yes">
 <style>
 :root{--bg:#fbf8f4;--g1:#ffffff;--card:#ffffff;--bd:rgba(70,50,40,.13);--tx:#2d2a28;--mu:#8a817a;--ac:#f0607a;--in:#2fa874;--rd:#e5484d;--nv:rgba(255,255,255,.96);--sh:#ffffff;--ib:#f5f0ea;--bt:#ffffff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
 html[data-theme=emerald]{--bg:#04140f;--g1:#0f6b52;--card:rgba(255,255,255,.06);--bd:rgba(255,255,255,.1);--tx:#e8fff6;--mu:#8fb5a6;--ac:#2fd4a0;--in:#2fd4a0;--rd:#ff6b81;--nv:rgba(10,40,31,.92);--sh:#0a2a20;--ib:#06201a;--bt:#04140f;color-scheme:dark}
-html[data-theme=purple]{--bg:#0b0720;--g1:#4b1fa8;--ac:#a98bff;--in:#4ee08f;--rd:#ff5d8f;--mu:#a99bd0;--tx:#f1ecff;--nv:rgba(25,14,60,.92);--sh:#1a1040;--ib:#120a30;--bt:#10062e;color-scheme:dark}
+html[data-theme=purple]{--bg:#0b0720;--card:rgba(255,255,255,.07);--bd:rgba(255,255,255,.12);--g1:#4b1fa8;--ac:#a98bff;--in:#4ee08f;--rd:#ff5d8f;--mu:#a99bd0;--tx:#f1ecff;--nv:rgba(25,14,60,.92);--sh:#1a1040;--ib:#120a30;--bt:#10062e;color-scheme:dark}
 html[data-theme=light]{--bg:#f4f0ff;--g1:#dccfff;--card:#fff;--bd:rgba(60,40,120,.12);--tx:#241a3d;--mu:#6d6488;--ac:#8a5cf0;--in:#1f9d6b;--rd:#e5484d;--nv:rgba(255,255,255,.96);--sh:#fff;--ib:#f4f0ff;--bt:#fff;color-scheme:light}
 *{box-sizing:border-box;margin:0}html,body{height:100%}
 body{background:radial-gradient(120% 60% at 80% 0,var(--g1) 0,var(--bg) 60%) fixed;color:var(--tx);font:15px system-ui,-apple-system,"Segoe UI",sans-serif;max-width:480px;margin:auto}
@@ -68,9 +68,9 @@ html[data-theme=lav] h1,html[data-theme=lav] .sc{font-family:'Space Grotesk',san
 .vs{position:relative;width:36px;height:170px;touch-action:none;cursor:pointer}.vs::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1.5px;background:var(--bd);border-radius:3px}.vs .fl{position:absolute;left:50%;bottom:0;width:3px;margin-left:-1.5px;background:var(--ac);border-radius:3px}.vs .kb{position:absolute;left:50%;width:22px;height:22px;margin:0 0 -11px -11px;border-radius:50%;background:#fff;border:3px solid var(--ac);box-shadow:0 2px 8px rgba(0,0,0,.15)}
 .swipe{position:relative;margin:14px 16px 20px;height:56px;border-radius:30px;background:linear-gradient(90deg,#efe3fa,#fff);border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;font-weight:700;overflow:hidden}.knob{position:absolute;left:4px;top:4px;width:48px;height:48px;border-radius:50%;background:var(--ac);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;touch-action:none}
 </style></head><body data-a="wait">
-<div id="land"><div class="lw"><p id="lwait" class="mu" style="text-align:center;margin-top:40vh">Loading Fundly…</p>
-<div id="lbox"><div style="font-size:46px;margin-top:20px">💸</div><h1 style="font-size:36px">Fundly</h1>
-<p class="mu">Split bills with friends. Track your money.</p>
+<div id="land"><div class="lw"><p id="lwait" class="mu" style="text-align:center;margin-top:40vh">Loading TallyTabby…</p>
+<div id="lbox"><img src="icon-192.png" alt="TallyTabby logo" style="width:88px;height:88px;border-radius:22px;margin-top:20px;box-shadow:0 8px 24px rgba(233,80,108,.3)"><h1 style="font-size:44px">TallyTabby</h1>
+<p class="mu"><b>Keep tabs on your money!</b><br>Split bills with friends and track every peso.</p>
 <ul class="lf"><li>Add friends with a QR code</li><li>Tag friends on the bills you paid for</li><li>They accept and pay, you confirm</li><li>Track your salary and businesses</li></ul>
 <button class="gbtn" onclick="fbGoogle()"><b style="color:#4285F4">G</b>&nbsp; Continue with Google</button>
 <p class="mu" style="text-align:center;margin:14px 0 0">or use your email</p>
@@ -85,7 +85,7 @@ const $=s=>document.querySelector(s);
 const P=n=>'₱'+Number(n||0).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2});
 const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
 const daysTo=d=>Math.round((new Date(d)-new Date(today()))/864e5);
-/* ---------- records: kept on this device per user, and synced to the user's Fundly account ---------- */
+/* ---------- records: kept on this device per user, and synced to the user's account ---------- */
 const LS={get:k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
 let S,UIDK=LS.get('mfh_last'),BASE={},SY='wait',pushT=0,pushing=false,again=false,LIVE=false;
 function norm(s){s=s&&typeof s=='object'?s:{};['tx','dues','cr','cp','ac'].forEach(k=>{if(!Array.isArray(s[k]))s[k]=[];const u=new Set();s[k].forEach(x=>{if(k!='ac')while(u.has(x.id))x.id++;u.add(x.id)})});s.seen=s.seen||{};s.ac.forEach(a=>{if(!a.type)a.type=a.id=='salary'?'personal':'business'});return s}
@@ -93,9 +93,9 @@ S=norm(LS.get(UIDK?'mfh_'+UIDK:'mfh'));if(UIDK)BASE=LS.get('mfh_b_'+UIDK)||{};
 const save=()=>{LS.set(UIDK?'mfh_'+UIDK:'mfh',S);if(UIDK){clearTimeout(pushT);pushT=setTimeout(push,250)}};
 /* called at sign in. Records made before this update belong to the first user who signs in on this device. */
 function setUser(u){clearTimeout(pushT);UIDK=u;SY='wait';LIVE=false;pushing=false;LS.set('mfh_last',u);let s=LS.get('mfh_'+u);if(!s&&!LS.get('mfh_claim')){s=LS.get('mfh');LS.set('mfh_claim',u)}
-S=norm(s);BASE=LS.get('mfh_b_'+u)||{};LS.set('mfh_'+u,S);acct='combined';applyTheme()}
+S=norm(s);BASE=LS.get('mfh_b_'+u)||{};LS.set('mfh_'+u,S);acct='combined';if(view=='settings')view='accounts';applyTheme()}
 function noUser(){clearTimeout(pushT);UIDK=null;LS.del('mfh_last');S=norm(null);BASE={};SY='wait';LIVE=false;acct='combined';view='accounts'}
-const CFGK=['ptpl','ptAcc'];
+const CFGK=['ptpl','ptAcc','theme','ui','prof'];
 function flat(){const m={};['tx','dues','cr','cp','ac'].forEach(k=>S[k].forEach(x=>m[k+':'+x.id]=JSON.stringify(x)));CFGK.forEach(k=>{if(S[k])m['cfg:'+k]=JSON.stringify(S[k])});return m}
 const chunk=k=>{if(!k.startsWith('tx:'))return'main';const d=new Date(+k.slice(3));return isNaN(d)?'tx-other':'tx-'+d.toISOString().slice(0,7)};
 function diff(a,b){const o={};Object.keys(a).forEach(k=>{if(a[k]!==b[k])o[k]=a[k]});Object.keys(b).forEach(k=>{if(!(k in a))o[k]=null});return o}
@@ -109,7 +109,7 @@ Object.entries(diff(L,BASE)).forEach(([k,v])=>{if(v===null)delete M[k];else M[k]
 const N={tx:[],dues:[],cr:[],cp:[],ac:[]};Object.keys(M).forEach(k=>{const i=k.indexOf(':'),t=k.slice(0,i);let v;try{v=JSON.parse(M[k])}catch(e){return}if(N[t])N[t].push(v);else if(CFGK.includes(k.slice(4)))S[k.slice(4)]=v});
 CFGK.forEach(k=>{if(!(('cfg:'+k) in M))delete S[k]});
 const n=x=>+String(x.id).replace(/\D/g,'')||0;Object.keys(N).forEach(k=>{S[k]=N[k].sort((a,b)=>n(a)-n(b))});
-BASE=R;LS.set('mfh_b_'+UIDK,R);LS.set('mfh_'+UIDK,S);if(acct!='combined'&&!S.ac.some(a=>a.id==acct)){acct='combined';view='accounts'}
+BASE=R;LS.set('mfh_b_'+UIDK,R);applyTheme();LS.set('mfh_'+UIDK,S);if(acct!='combined'&&!S.ac.some(a=>a.id==acct)){acct='combined';view='accounts'}
 const bad=SY=='err';if(!bad){SY='ok';LIVE=true;push()}render()}
 /* first sync of a device: the same account or credit line made on two devices becomes one */
 function sameNames(R){const rm=(t,same,fix)=>{const r=Object.keys(R).filter(k=>k.startsWith(t+':')).map(k=>JSON.parse(R[k]));S[t]=S[t].filter(x=>{if(r.some(y=>y.id==x.id))return true;const m=r.find(y=>same(x,y));if(!m)return true;fix(x.id,m.id);return false})},eq=(a,b)=>String(a).trim().toLowerCase()==String(b).trim().toLowerCase();
@@ -134,7 +134,7 @@ return `<div class="card row sp ${n<=3?'warn':''}"><div><b>${esc(d.name)}</b><br
 function render(){
 const a=F(),inc=sum(a,'income'),ex=sum(a,'expense'),m=mo,am=a.filter(t=>t.date.startsWith(m));
 const dues=S.dues.filter(d=>acct=='combined'||d.acct==acct).sort((x,y)=>x.due<y.due?-1:1);let h='';
-if(view=='accounts'){h=sysLine()+accView()}else if(view=='home'){
+if(view=='accounts'){h=sysLine()+accView()}else if(view=='settings'){h=setView()}else if(view=='home'){
 const mi=sum(am,'income'),me=sum(am,'expense'),pct=mi?Math.min(100,me/mi*100):(me?100:0);
 h=`${monthBar()}<div class="sc">Summary</div><div class="sum3"><div><small>BALANCE</small><b>${P(inc-ex)}</b></div><div><small>INCOME</small><b>${P(mi)}</b></div><div><small>EXPENSES</small><b>${P(me)}</b></div></div><div class="stripe"><i style="width:${pct}%;--c:var(--rd)"></i><i style="width:${100-pct}%;--c:var(--in)"></i></div><p class="mu" style="text-align:center;margin:0 0 6px"><b class="${mi-me<0?'out':'in'}">${P(Math.abs(mi-me))}</b> ${mi-me<0?'over':'left off'} ${P(mi)}</p><div class="sc">Income</div>${catList(am,'income')}<div class="sc">Expenses</div>${catList(am,'expense')}${credCard()}<div class="sc">Dues</div>${credDueCards(45)}${dues.slice(0,3).map(dueRow).join('')||(credDueCards(45)?'':'<p class="mu">No dues yet.</p>')}`}
 else if(view=='income'||view=='expense'){const ty=view;const l=am.filter(t=>t.type==ty).sort((x,y)=>y.date<x.date?-1:1);
@@ -157,7 +157,7 @@ h=`<h1>Reports</h1>${chips()}<div class="chips">${['daily','weekly','monthly'].m
 <div class="row sp mu" style="font-size:11px;margin-top:4px">${mo.map(k=>`<span>${k.slice(5)}/${k.slice(2,4)}</span>`).join('')}</div></div>
 <div class="card"><b>Profit per business</b>${S.ac.filter(x=>x.type=='business').map(x=>{const q=S.tx.filter(t=>t.acct==x.id),i=sum(q,'income'),e=sum(q,'expense');return `<div class="tx"><div class="row sp"><b>${esc(x.name)}</b><b class="${i-e<0?'out':'in'}">${P(i-e)}</b></div><small>Income ${P(i)} · Expenses ${P(e)}</small></div>`}).join('')}</div>
 <button class="btn p" style="width:100%" onclick="exp()">Export to Excel (CSV)</button>`}
-$('#app').innerHTML=((view=='accounts'||view=='partner')?'':accHdr())+h;document.body.dataset.v=(view=='accounts'||view=='partner')?'x':'acc';$('#nav').innerHTML=nav.filter(n=>(n[0]!='credit'||accType()!='business')&&(n[0]!='ptn'||hasPtn())).map(n=>`<button class="${view==n[0]||(n[0]=='income'&&view=='expense')?'on':''}" onclick="view='${n[0]}';render();scrollTo(0,0)"><b>${n[1]}</b>${n[2]}${n[0]=='ptn'&&ptc()?` <sup class="out">${ptc()}</sup>`:''}</button>`).join('');}
+const top=view=='accounts'||view=='partner'||view=='settings';$('#app').innerHTML=(top?'':accHdr())+h;document.body.dataset.v=top?'x':'acc';$('#nav').innerHTML=nav.filter(n=>(n[0]!='credit'||accType()!='business')&&(n[0]!='ptn'||hasPtn())).map(n=>`<button class="${view==n[0]||(n[0]=='income'&&view=='expense')?'on':''}" onclick="view='${n[0]}';render();scrollTo(0,0)"><b>${n[1]}</b>${n[2]}${n[0]=='ptn'&&ptc()?` <sup class="out">${ptc()}</sup>`:''}</button>`).join('');}
 const an=a=>a=='combined'?'Combined':esc((S.ac.find(x=>x.id==a)||{name:a}).name);
 const accOpts=sel=>S.ac.map(a=>`<option value="${a.id}" ${a.id==sel?'selected':''}>${esc(a.name)}</option>`).join('');
 function openAcc(){sheet(`<h2>Accounts</h2><small>Each account is tracked separately. Combined shows your overall standing.</small>${S.ac.map(a=>`<label>${a.id=='salary'?'Salary account':'Business'}</label><div class="row"><input value="${esc(a.name)}" onchange="renAcc('${a.id}',this.value)">${a.id!='salary'?`<button class="btn" style="flex:none" onclick="delAcc('${a.id}')">✕</button>`:''}</div>`).join('')}<label>Add business</label><div class="row"><input id="n_a" placeholder="Business name"><button class="btn p" style="flex:none" onclick="addAcc()">Add</button></div><button class="btn" style="width:100%;margin-top:14px" onclick="closeS();render()">Done</button>`)}
@@ -167,9 +167,9 @@ function delAcc(id){if(S.tx.some(t=>t.acct==id)||S.dues.some(d=>d.acct==id)){she
 S.ac=S.ac.filter(a=>a.id!=id);if(acct==id)acct='combined';save();openAcc()}
 let sh=[],fr=[],ME=null,fsub='bills',cam=null;
 const actB=()=>ME?sh.filter(x=>(x.debtorId==ME.uid&&x.status=='pending')||(x.payerId==ME.uid&&x.status=='paid')).length:0;
-function toast(t,q){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),6000);try{if(!q&&Notification.permission=='granted')new Notification('Fundly',{body:t})}catch(e){}}
-const ltS=(type,cat,amt,note)=>({id:Date.now()+Math.floor(Math.random()*1e6),type,acct:accFor('personal'),cat,amt,date:today(),method:'Fundly',note});
-const frs=()=>ME?fr.map(f=>{const o=f.members.find(m=>m!=ME.uid);return{uid:o,name:(f.names||{})[o]||'Friend'}}).filter(f=>/^[\w-]+$/.test(f.uid)):[];
+function toast(t,q){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),6000);try{if(!q&&Notification.permission=='granted')new Notification('TallyTabby',{body:t})}catch(e){}}
+const ltS=(type,cat,amt,note)=>({id:Date.now()+Math.floor(Math.random()*1e6),type,acct:accFor('personal'),cat,amt,date:today(),method:'Split bill',note});
+const frs=()=>ME?fr.map(f=>{const o=f.members.find(m=>m!=ME.uid);return{uid:o,name:NM[o]||(f.names||{})[o]||'Friend'}}).filter(f=>/^[\w-]+$/.test(f.uid)):[];
 const qrImg=t=>{try{const q=qrcode(0,'M');q.addData(t);q.make();return `<img alt="QR" style="width:100%;image-rendering:pixelated" src="${q.createDataURL(6,0)}">`}catch(e){return '<small>QR unavailable</small>'}};
 function shCard(x){const deb=x.debtorId==ME.uid,st=x.status;let t,a='';
 if(deb){t=`You owe <b>${esc(x.payerName)}</b>`;
@@ -178,20 +178,20 @@ if(st=='accepted')a=`<button class="btn p" style="width:100%" onclick="shAct('${
 else{t=`<b>${esc(x.debtorName)}</b> owes you`;if(st=='paid')a=`<button class="btn p" style="width:100%" onclick="shAct('${x.key}','received')">Confirm I received it</button>`}
 const L={pending:deb?'Needs your answer':'Waiting for acceptance',accepted:deb?'On your Dues until you pay':'Accepted, waiting for payment',declined:'Declined',paid:deb?'Waiting for confirmation':'Marked paid, please confirm',received:'Settled \u2713'};
 return `<div class="card"><div class="row sp"><span>${t}</span><b class="${deb?'out':'in'}">${P(x.amt)}</b></div><small>${esc(x.title)} \u00b7 ${esc(x.date)}</small>${x.food!=null?`<br><small>Order ${P(x.food)} \u2212 discount ${P(x.disc)} + fees ${P(x.fee)}</small>`:''}<p class="${st=='received'?'in':'mu'}" style="margin:6px 0">${L[st]||''}</p>${a}</div>`}
-const fdues=()=>ME?sh.filter(x=>x.debtorId==ME.uid&&x.status=='accepted').map(x=>`<div class="card warn"><div class="row sp"><div><b>${esc(x.title)}</b><br><small>Owed to ${esc(x.payerName)} \u00b7 Fundly</small></div><div style="text-align:right"><b>${P(x.amt)}</b><br><button class="btn p" style="padding:6px 12px;margin-top:4px" onclick="shAct('${x.key}','paid')">Paid</button></div></div></div>`).join(''):'';
+const fdues=()=>ME?sh.filter(x=>x.debtorId==ME.uid&&x.status=='accepted').map(x=>`<div class="card warn"><div class="row sp"><div><b>${esc(x.title)}</b><br><small>Owed to ${esc(x.payerName)} \u00b7 split bill</small></div><div style="text-align:right"><b>${P(x.amt)}</b><br><button class="btn p" style="padding:6px 12px;margin-top:4px" onclick="shAct('${x.key}','paid')">Paid</button></div></div></div>`).join(''):'';
 async function shAct(k,st){const x=sh.find(a=>a.key==k);if(!x)return;try{await fbSet(k,st)}catch(e){toast('Could not update. Check your connection.');return}
 if(st=='paid')S.tx.push(ltS('expense','Split bill',x.amt,x.title+' to '+x.payerName));
 if(st=='received')S.tx.push(ltS('income','Split reimbursement',x.amt,x.title+' from '+x.debtorName));
 save();render()}
-function fundlyView(){let h=`<button class="btn" style="width:auto;margin:6px 0" onclick="goAcc()">‹ Accounts</button><div class="sc">Fundly</div><div class="chips">${[['bills','Bills'],['partner','Partner'],['friends','Friends']].map(([k,l])=>`<button class="chip ${fsub==k?'on':''}" onclick="fsub='${k}';render()">${l}${k=='bills'&&actB()?' ('+actB()+')':k=='partner'&&ptc()?' ('+ptc()+')':''}</button>`).join('')}</div>`;
+function fundlyView(){let h=`<button class="btn" style="width:auto;margin:6px 0" onclick="goAcc()">‹ Accounts</button><div class="sc">Friends</div><div class="chips">${[['bills','Bills'],['partner','Partner'],['friends','Friends']].map(([k,l])=>`<button class="chip ${fsub==k?'on':''}" onclick="fsub='${k}';render()">${l}${k=='bills'&&actB()?' ('+actB()+')':k=='partner'&&ptc()?' ('+ptc()+')':''}</button>`).join('')}</div>`;
 if(fsub=='partner')return h+partnerView().replace(/^<h1>.*?<\/h1>/,'');
 if(!DB||!ME)return h+loginCard();
 h+=`<p class="mu" style="margin-bottom:8px"><b>${esc(uname(ME.uid,ME.name))}</b> <u style="cursor:pointer" onclick="openUn()">Change username</u> \u00b7 <u style="cursor:pointer" onclick="fbOut()">Sign out</u></p>`;
-if(fsub=='friends')return h+`<div class="card" style="text-align:center"><b>My Fundly QR</b><div style="background:#fff;width:200px;margin:10px auto;padding:8px;border-radius:10px">${qrImg('fundly:'+ME.uid)}</div><small class="mu">Friends scan this to add you. Your code: ${ME.uid}</small></div><div class="row" style="margin-bottom:12px"><button class="btn p" onclick="LINK=null;scanQR()">Scan QR</button><button class="btn" onclick="LINK=null;addCode()">Enter code</button></div><div class="card"><b>Friends</b>${frs().map(f=>`<div class="tx"><b>${esc(uname(f.uid,f.name))}</b><br><small>${esc(f.name)}</small></div>`).join('')||'<p class="mu">No friends yet.</p>'}</div>`;
+if(fsub=='friends')return h+`<div class="card" style="text-align:center"><b>My TallyTabby QR</b><div style="background:#fff;width:200px;margin:10px auto;padding:8px;border-radius:10px">${qrImg('fundly:'+ME.uid)}</div><small class="mu">Friends scan this to add you. Your code: ${ME.uid}</small></div><div class="row" style="margin-bottom:12px"><button class="btn p" onclick="LINK=null;scanQR()">Scan QR</button><button class="btn" onclick="LINK=null;addCode()">Enter code</button></div><div class="card"><b>Friends</b>${frs().map(f=>`<div class="tx"><b>${esc(uname(f.uid,f.name))}</b><br><small>${esc(f.name)}</small></div>`).join('')||'<p class="mu">No friends yet.</p>'}</div>`;
 return h+`<button class="btn p" style="width:100%;margin-bottom:12px" onclick="openSplit()">+ Split a bill</button>`+(sh.map(shCard).join('')||'<p class="mu">No shared bills yet. Add friends first, then split a bill.</p>')}
 function stopCam(){if(cam){cam.getTracks().forEach(t=>t.stop());cam=null}}
 async function scanQR(){if(!window.BarcodeDetector){addCode();return}
-sheet(`<h2>Scan friend QR</h2><video id="cam" playsinline muted style="width:100%;border-radius:12px"></video><p class="mu">Point at your friend's Fundly QR.</p><button class="btn" style="width:100%" onclick="stopCam();addCode()">Enter code instead</button>`);
+sheet(`<h2>Scan friend QR</h2><video id="cam" playsinline muted style="width:100%;border-radius:12px"></video><p class="mu">Point at your friend's TallyTabby QR.</p><button class="btn" style="width:100%" onclick="stopCam();addCode()">Enter code instead</button>`);
 try{cam=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});const v=$('#cam');v.srcObject=cam;await v.play();const d=new BarcodeDetector({formats:['qr_code']});
 const tick=async()=>{if(!cam)return;try{const r=await d.detect(v);if(r.length&&r[0].rawValue.startsWith('fundly:')){const c=r[0].rawValue.slice(7);closeS();addFriend(c);return}}catch(e){}setTimeout(tick,300)};tick()}catch(e){stopCam();addCode()}}
 function addCode(){sheet(`<h2>Add friend by code</h2><label>Friend's code (shown under their QR)</label><input id="f_code"><p id="f_e" class="out"></p><div class="row" style="margin-top:14px"><button class="btn" onclick="closeS()">Cancel</button><button class="btn p" onclick="addFriend($('#f_code').value.trim())">Add</button></div>`)}
@@ -237,10 +237,10 @@ const accHdr=()=>`<div class="row sp" style="margin-bottom:4px"><button class="b
 function accView(){if(S.theme=='lav')return accViewL();const bal=id=>{const q=S.tx.filter(t=>t.acct==id);return sum(q,'income')-sum(q,'expense')};
 const sec=(ty,label)=>{const l=S.ac.filter(a=>a.type==ty);return `<div class="sc">${label}</div>`+(l.map(a=>`<div class="card acc" onclick="openAccount('${a.id}')"><div class="ic" style="background:${ty=='personal'?'#c9b8f5':'#f7c59f'}">${ty=='personal'?'👤':'🏪'}</div><div class="g"><b>${esc(a.name)}</b><br><small>${ty=='business'&&a.partner?'Business with partner':ty}</small></div><b class="${bal(a.id)<0?'out':'in'}">${P(bal(a.id))}</b></div>`).join('')||`<p class="mu">No ${ty} account yet.</p>`)+`<button class="btn" style="width:100%;margin-bottom:6px" onclick="newAcc('${ty}')">+ Add ${ty} account</button>`};
 const tot=S.tx.reduce((q,t)=>q+(t.type=='income'?t.amt:-t.amt),0);
-return `<div class="row sp"><div><small class="mu">Welcome${ME?', '+esc(ME.name):''}</small><div class="sc" style="font-size:46px;margin:0">Fundly</div></div><div class="row"><button class="btn sq" onclick="theme()">🎨</button><button class="btn sq" onclick="openAcc()">⚙</button></div></div>
+return `<div class="row sp"><div><small class="mu">Welcome${ME?', '+esc(ME.name):''}</small><div class="row" style="gap:8px"><img src="icon-192.png" alt="" style="width:40px;height:40px;border-radius:11px"><div class="sc" style="font-size:42px;margin:0">TallyTabby</div></div><small class="mu">Keep tabs on your money!</small></div><div class="row"><button class="btn sq" onclick="theme()" aria-label="Look and feel">🎨</button><button class="btn sq" onclick="view='settings';render();scrollTo(0,0)" aria-label="Settings">⚙</button></div></div>
 ${S.ac.length?'':'<div class="card"><b>Welcome!</b><p class="mu">Start by adding a Personal account (for example your Salary) and a Business account for each business you run. You can rename or add more anytime.</p></div>'}
 ${S.ac.length?`<div class="card acc" onclick="openAccount('combined')"><div class="ic" style="background:#9fd8c1">∑</div><div class="g"><b>Combined</b><br><small>Overall standing of all accounts</small></div><b class="${tot<0?'out':'in'}">${P(tot)}</b></div>`:''}
-<div class="card acc" onclick="goShared()"><div class="ic" style="background:#f4a6c0">🤝</div><div class="g"><b>Friends &amp; shared bills</b><br><small>Fundly community</small></div>${act()?`<b class="out">${act()}</b>`:'<span class="mu">›</span>'}</div>
+<div class="card acc" onclick="goShared()"><div class="ic" style="background:#f4a6c0">🤝</div><div class="g"><b>Friends &amp; shared bills</b><br><small>Partners, friends and split bills</small></div>${act()?`<b class="out">${act()}</b>`:'<span class="mu">›</span>'}</div>
 ${sec('personal','Personal')}${sec('business','Business')}`}
 function openAccount(id){acct=id;view='home';render();scrollTo(0,0)}
 function goAcc(){view='accounts';render();scrollTo(0,0)}
@@ -253,7 +253,7 @@ function accViewL(){const bal=id=>{const q=S.tx.filter(t=>t.acct==id);return sum
 const tot=S.tx.reduce((q,t)=>q+(t.type=='income'?t.amt:-t.amt),0),nm=ME?ME.name:'there',fl=frs();
 const pend=ME?sh.filter(x=>x.status!='received'&&x.status!='declined').slice(0,6):[];
 const rec=S.tx.slice().sort((a,b)=>b.id-a.id).slice(0,5);
-return `<div class="row sp"><div class="row"><div class="av lg" style="background:${hue(nm)}">${ini(nm)}</div><div><b>Hi ${esc(nm.split(' ')[0])}</b><br><small class="mu">Split fair, pay easy</small></div></div><div class="row"><button class="lvb" onclick="theme()">🎨</button><button class="lvb" onclick="openAcc()">⚙</button></div></div>
+return `<div class="row sp"><div class="row"><div class="av lg" style="background:${hue(nm)}">${ini(nm)}</div><div><b>Hi ${esc(nm.split(' ')[0])}</b><br><small class="mu">Keep tabs on your money!</small></div></div><div class="row"><button class="lvb" onclick="theme()" aria-label="Look and feel">🎨</button><button class="lvb" onclick="view='settings';render();scrollTo(0,0)" aria-label="Settings">⚙</button></div></div>
 <div class="lvbal" onclick="openAccount('combined')"><div><small class="mu">Balance (all accounts)</small><b>${P(tot)}</b></div><span class="lvgo">↗</span></div>
 <div class="lvsec"><b>Accounts</b><small onclick="newAcc('personal')">+ Personal</small><small onclick="newAcc('business')">+ Business</small></div>
 <div class="hs">${S.ac.map(a=>`<div class="pc ${a.type}" onclick="openAccount('${a.id}')"><small>${a.type=='personal'?'Personal':a.partner?'Business · partner':'Business'}</small><b>${esc(a.name)}</b><span>${P(bal(a.id))}</span></div>`).join('')||'<p class="mu">Add your first account with the buttons above.</p>'}</div>
@@ -300,8 +300,7 @@ if(!t||!rows.length||!(k.total>0)){$('#l_e').textContent='Enter what it is for, 
 try{await fbSplit(rows.map(r=>({key:ts+'_'+r.u,ts,title:t,total:k.total,date:SPL.d||today(),payerId:ME.uid,payerName:ME.name,debtorId:r.u,debtorName:r.n,amt:r.amt,food:r.food,disc:r.disc,fee:r.fee,status:'pending'})))}catch(e){$('#l_e').textContent='Could not send. Check your connection and that you are signed in.';return false}
 if(SPL.rec){S.tx.push(ltS('expense','Bill paid (split)',k.total,t));save()}
 toast('Sent to your friends');closeS();render();return true}
-function theme(){const T=['paper','emerald','purple','lav'];S.theme=T[(T.indexOf(S.theme||'paper')+1)%4];applyTheme();save();render()}
-function applyTheme(){document.documentElement.dataset.theme=S.theme||'paper'}
+function applyTheme(){document.documentElement.dataset.theme=S.theme||'paper';applyUi()}
 const inst=p=>Math.round(p.amt/p.months*100)/100,rem=p=>p.paid>=p.months?0:Math.max(0,p.amt-p.paid*inst(p));
 const used=cid=>S.cp.filter(p=>p.cid==cid).reduce((s,p)=>s+rem(p),0);
 const credTot=()=>({l:S.cr.reduce((s,c)=>s+c.limit,0),u:S.cr.reduce((s,c)=>s+used(c.id),0)});
@@ -323,7 +322,7 @@ let DB=null,pn=[],own=false,ready=false;
 function initDB(){ready=true}
 window.fbIn=window.fbUp=()=>{$('#l_m').textContent='Partner sync is not set up yet. Fill in config.js (see README).'};
 window.fbOut=()=>{};
-function loginCard(){return `<div class="card"><b>Sign in to use Fundly with others</b><label>Your name (new accounts only)</label><input id="l_n"><label>Email</label><input id="l_e" type="email" autocomplete="username"><label>Password</label><input id="l_p" type="password" autocomplete="current-password"><p id="l_m" class="out"></p><div class="row" style="margin-top:8px"><button class="btn p" onclick="fbIn()">Sign in</button><button class="btn" onclick="fbUp()">Create account</button></div><small>Create the account once, then just sign in.</small></div>`}
+function loginCard(){return `<div class="card"><b>Sign in to use TallyTabby with others</b><label>Your name (new accounts only)</label><input id="l_n"><label>Email</label><input id="l_e" type="email" autocomplete="username"><label>Password</label><input id="l_p" type="password" autocomplete="current-password"><p id="l_m" class="out"></p><div class="row" style="margin-top:8px"><button class="btn p" onclick="fbIn()">Sign in</button><button class="btn" onclick="fbUp()">Create account</button></div><small>Create the account once, then just sign in.</small></div>`}
 const lt=(type,cat,amt,date,note,m)=>({id:Date.now()+Math.floor(Math.random()*1e6),type,acct:accFor('business'),cat,amt,date,method:m||'Cash',note});
 function oldCard(e){const st={sent:'Waiting for partner to receive',received:'Received ✓',unpaid:'Waiting for partner payment',paid:'Partner paid · waiting for your invoice',confirmed:'Paid · invoiced ✓'};let act='';
 if(!own&&e.status=='sent')act=`<button class="btn p" style="width:100%" onclick="pnAct(${e.id},'received')">Receive ${P(e.share)}</button>`;
@@ -331,8 +330,52 @@ if(!own&&e.status=='unpaid')act=`<button class="btn p" style="width:100%" onclic
 if(own&&e.status=='paid')act=`<button class="btn p" style="width:100%" onclick="pnAct(${e.id},'confirmed')">Accept &amp; issue invoice</button>`;
 if(e.status=='confirmed')act=`<button class="btn" style="width:100%" onclick="inv(${e.id})">View invoice</button>`;
 return `<div class="card"><div class="row sp"><b>${esc(e.desc)}</b><span class="tag">${e.kind=='profit'?'Profit':'Expense'}</span></div><small>${esc(e.date)}${e.due?' · due '+esc(e.due):''}</small><div class="row sp"><span>Total</span><b>${P(e.total)}</b></div><div class="row sp"><span>Owner 50%</span><b>${P(e.total-e.share)}</b></div><div class="row sp"><span>Partner 50%</span><b>${P(e.share)}</b></div><p class="${e.status=='confirmed'||e.status=='received'?'in':'mu'}" style="margin:6px 0">${st[e.status]||''}</p>${act}</div>`}
+/* ---------- settings: profile, look and feel ---------- */
+const THEMES=[['paper','Classic','#fbf8f4','#f0607a'],['lav','Lavender','#f3eef8','#8a62b5'],['light','Lilac','#f4f0ff','#8a5cf0'],['emerald','Emerald night','#04140f','#2fd4a0'],['purple','Galaxy','#0b0720','#a98bff']];
+const ACC=['#f0607a','#e8833a','#d9a400','#2fa874','#1f9db5','#3d7be0','#8a62b5','#c2477f'];
+const FONTS=[['sys','System',"system-ui,-apple-system,'Segoe UI',sans-serif"],['grot','Space Grotesk',"'Space Grotesk',sans-serif"],['nun','Nunito',"'Nunito',sans-serif"],['pop','Poppins',"'Poppins',sans-serif"],['lora','Lora (serif)',"'Lora',Georgia,serif"]];
+const SIZES=[['s','Small',14],['m','Normal',15],['l','Large',17]];
+const UI=()=>S.ui=S.ui||{};
+function applyUi(){const u=S.ui||{},r=document.documentElement,f=FONTS.find(x=>x[0]==u.font),z=SIZES.find(x=>x[0]==u.size);
+let c='';if(f)c+=`body{font-family:${f[2]}!important}`;if(z)c+=`body{font-size:${z[2]}px!important}`;
+if(u.head=='plain')c+=`h1,.sc{font-family:inherit!important;font-size:22px!important;font-weight:700!important;margin:16px 0 6px!important}`;
+if(u.ac)c+=`:root,html[data-theme]{--ac:${u.ac}!important}.chip.on{color:${u.ac};border-color:${u.ac}}`;
+let el=$('#uxs');if(!el){el=document.createElement('style');el.id='uxs';document.head.appendChild(el)}el.textContent=c;
+if(f&&f[0]!='sys'&&!$('#uxf'+f[0])){const l=document.createElement('link');l.id='uxf'+f[0];l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+f[1].split(' (')[0].replace(/ /g,'+')+':wght@400;600;700&display=swap';document.head.appendChild(l)}
+const m=$('meta[name=theme-color]');if(m)m.content=getComputedStyle(r).getPropertyValue('--bg').trim()||'#fbf8f4'}
+function setUi(k,v){UI()[k]=v;if(v==null||v==='')delete S.ui[k];save();applyUi();render()}
+function setTheme(t){S.theme=t;applyTheme();save();render()}
+function theme(){view='settings';render();setTimeout(()=>{const e=$('#look');if(e)e.scrollIntoView({behavior:'smooth'})},50)}
+let SETB=false;
+function setView(){const sw=(on,t,cl,st)=>`<button class="chip ${on?'on':''}" style="${st||''}" onclick="${cl}">${t}</button>`,u=S.ui||{},pr=S.prof||{},em=window.FBU||'',gg=window.FBG;
+let h=`<div class="row sp"><button class="btn sq" onclick="goAcc()">‹ Back</button><b>Settings</b><span style="width:60px"></span></div>`;
+h+=`<div class="sc">Profile</div><div class="card">`+(ME?`<div class="row" style="margin-bottom:6px"><div class="av lg" style="background:${hue(ME.name)}">${ini(ME.name)}</div><div><b>${esc(ME.name)}</b><br><small>${esc(uname(ME.uid,ME.name))}</small></div></div>
+<label>Display name (what friends see)</label><input id="st_n" value="${esc(ME.name)}" autocomplete="name">
+<label>Username</label><div class="row"><b>@</b><input id="st_u" value="${esc(uname(ME.uid,ME.name).slice(1))}" autocapitalize="off"></div>
+<label>Mobile number (only you can see it)</label><input id="st_p" type="tel" inputmode="tel" value="${esc(pr.phone||'')}" placeholder="09XX XXX XXXX">
+<p id="st_m" class="mu" style="font-size:12px"></p><button class="btn p" style="width:100%" onclick="saveProf()">Save profile</button>`:`<p class="mu">Sign in to edit your profile.</p>`)+`</div>`;
+if(ME)h+=`<div class="sc">Sign-in</div><div class="card"><small>Email</small><div><b>${esc(em)}</b>${gg?' <span class="tag">Google</span>':''}</div>`+(gg?`<p class="mu" style="font-size:12px;margin-top:6px">You sign in with Google. To use another email, sign in with that Google account instead.</p>`:`<label>New email</label><input id="st_e" type="email" autocomplete="email"><p id="st_em" class="mu" style="font-size:12px"></p><div class="row"><button class="btn" onclick="chgEmail()">Change email</button><button class="btn" onclick="chgPass()">Reset password</button></div>`)+`<button class="btn" style="width:100%;margin-top:10px" onclick="fbOut()">Sign out</button></div>`;
+h+=`<div class="sc">Accounts</div><div class="card"><small>Rename accounts, link a business partner, or remove an empty account.</small><button class="btn" style="width:100%;margin-top:8px" onclick="openAcc()">Manage accounts</button></div>`;
+h+=`<div class="sc" id="look">Look &amp; feel</div><div class="card"><small>Theme</small><div class="chips">${THEMES.map(([k,l,b,a])=>sw((S.theme||'paper')==k,`<span class="dot" style="background:${b};border:2px solid ${a};width:14px;height:14px"></span> ${l}`,`setTheme('${k}')`)).join('')}</div>
+<small>Main color</small><div class="row" style="flex-wrap:wrap;gap:8px;margin:8px 0 12px">${sw(!u.ac,'Theme','setUi(\'ac\',null)','flex:none')}${ACC.map(c=>`<button aria-label="${c}" onclick="setUi('ac','${c}')" style="width:34px;height:34px;border-radius:50%;background:${c};border:3px solid ${u.ac==c?'var(--tx)':'transparent'}"></button>`).join('')}<label style="margin:0;position:relative;width:34px;height:34px;border-radius:50%;border:1px dashed var(--mu);display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer">✎<input type="color" value="${u.ac||'#f0607a'}" onchange="setUi('ac',this.value)" style="position:absolute;inset:0;opacity:0;width:100%;height:100%;padding:0"></label></div>
+<small>Font</small><div class="chips">${FONTS.map(([k,l,f])=>sw((u.font||'sys')==k,`<span style="font-family:${f.replace(/"/g,"'")}">${l}</span>`,`setUi('font','${k}'=='sys'?null:'${k}')`)).join('')}</div>
+<small>Text size</small><div class="chips">${SIZES.map(([k,l])=>sw((u.size||'m')==k,l,`setUi('size','${k}'=='m'?null:'${k}')`)).join('')}</div>
+<small>Titles</small><div class="chips">${sw(u.head!='plain','<span style="font-family:\'Mrs Saint Delafield\',cursive;font-size:20px">Handwritten</span>',"setUi('head',null)")}${sw(u.head=='plain','<b>Plain</b>',"setUi('head','plain')")}</div>
+<button class="btn" style="width:100%;margin-top:4px" onclick="S.theme='paper';delete S.ui;applyTheme();save();render()">Reset look to default</button></div>`;
+h+=`<div class="sc">Notifications</div><div class="card">${'Notification' in window&&Notification.permission!='granted'?'<button class="btn p" style="width:100%" onclick="askNotif()">Enable notifications</button>':'<p class="in">Notifications enabled ✓</p>'}<small>Reminders for dues 3 days before, on the day and when overdue.</small></div>`;
+h+=`<div style="text-align:center;margin:20px 0 10px"><img src="icon-192.png" alt="" style="width:56px;height:56px;border-radius:14px"><br><b>TallyTabby</b><br><small class="mu">Keep tabs on your money!</small></div>`;
+return h}
+async function saveProf(){if(SETB||!ME)return;const n=$('#st_n').value.trim(),u=nick($('#st_u').value),ph=$('#st_p').value.trim(),m=t=>$('#st_m').textContent=t;
+if(!n)return m('Enter your display name.');if(!u)return m('Username: use letters, numbers, dot or underscore.');if(ph&&!/^[+0-9 ()-]{7,20}$/.test(ph))return m('Check the mobile number.');
+if(!navigator.onLine)return m('You are offline. Connect to save your profile.');
+SETB=true;m('Saving…');try{await fbProfile(n,u)}catch(e){m('Could not save. Check your connection.');return}finally{SETB=false}
+ME.name=n;UN[ME.uid]=u;S.prof=S.prof||{};if(ph)S.prof.phone=ph;else delete S.prof.phone;if(!Object.keys(S.prof).length)delete S.prof;save();render();toast('Profile saved',1)}
+async function chgEmail(){const e=$('#st_e').value.trim().toLowerCase(),m=t=>$('#st_em').textContent=t;if(!/^\S+@\S+\.\S+$/.test(e))return m('Enter a valid email.');
+try{await fbEmail(e);m('We sent a link to '+e+'. Open it to finish the change, then sign in with the new email.')}catch(x){const c=String(x&&x.code||'');m(c.includes('recent-login')?'For your safety, sign out, sign in again, then change the email.':c.includes('in-use')?'That email already has an account.':'Could not change the email. '+c.replace('auth/','').replace(/-/g,' '))}}
+async function chgPass(){const m=t=>$('#st_em').textContent=t;try{await fbReset2();m('Password reset link sent to '+(window.FBU||'your email')+'.')}catch(x){m('Could not send the link. Check your connection.')}}
+
 /* ---------- partner: link a friend, @tag, custom splits ---------- */
-let pt=[],ptErr=false,UN={},PT=null,LINK=null,PTB=false;
+let pt=[],ptErr=false,UN={},NM={},PT=null,LINK=null,PTB=false;
 const nick=n=>String(n||'').normalize('NFD').toLowerCase().replace(/[^a-z0-9_.]/g,'').slice(0,24);
 const uname=(uid,n)=>'@'+(nick(UN[uid])||nick(n)||'friend');
 const isO=e=>!!ME&&e.ownerId==ME.uid;
@@ -348,7 +391,7 @@ function goShared(){view='partner';fsub=(ptc()&&!actB())?'partner':'bills';rende
 function frPick(fn,q){const s=nick(q),L=frs().filter(f=>!s||uname(f.uid,f.name).slice(1).includes(s)||nick(f.name).includes(s));
 return L.map(f=>`<div class="crow" style="cursor:pointer" onclick="${fn}('${esc(f.uid)}')"><div class="av" style="background:${hue(f.name)};width:34px;height:34px">${ini(f.name)}</div><div class="g"><b>${esc(uname(f.uid,f.name))}</b><br><small>${esc(f.name)}</small></div></div>`).join('')||`<p class="mu" style="padding:8px 0">${frs().length?'No friend with that username.':'No friends yet. Add your partner as a friend first.'}</p>`}
 function openPtn(id){const a=accOf(id);if(!a)return;LINK=null;
-sheet(`<h2>Partner for ${esc(a.name)}</h2><small>Tap the person to link. You can then @tag them on profits and bills.</small><div class="card" style="margin-top:10px">${frPick('lnkPtn',' ')}</div><small>Not listed? Your partner opens Fundly, then Friends &amp; shared bills, then Friends, and shows you the QR or code.</small><div class="row" style="margin-top:8px"><button class="btn" onclick="LINK='${a.id}';scanQR()">Scan QR</button><button class="btn" onclick="LINK='${a.id}';addCode()">Enter code</button></div>${a.partnerId?`<button class="btn" style="width:100%;margin-top:10px" onclick="unPtn('${a.id}')">Remove ${esc(uname(a.partnerId,a.partnerName))} as partner</button>`:''}<button class="btn" style="width:100%;margin-top:10px" onclick="closeS()">Close</button>`);LNK=a.id}
+sheet(`<h2>Partner for ${esc(a.name)}</h2><small>Tap the person to link. You can then @tag them on profits and bills.</small><div class="card" style="margin-top:10px">${frPick('lnkPtn',' ')}</div><small>Not listed? Your partner opens TallyTabby, then Friends &amp; shared bills, then Friends, and shows you the QR or code.</small><div class="row" style="margin-top:8px"><button class="btn" onclick="LINK='${a.id}';scanQR()">Scan QR</button><button class="btn" onclick="LINK='${a.id}';addCode()">Enter code</button></div>${a.partnerId?`<button class="btn" style="width:100%;margin-top:10px" onclick="unPtn('${a.id}')">Remove ${esc(uname(a.partnerId,a.partnerName))} as partner</button>`:''}<button class="btn" style="width:100%;margin-top:10px" onclick="closeS()">Close</button>`);LNK=a.id}
 let LNK=null;
 function setPtn(id,u,n){const a=accOf(id);if(!a)return;a.partner=true;a.partnerId=u;a.partnerName=n;save()}
 function lnkPtn(u){const f=frs().find(x=>x.uid==u);if(!f)return;setPtn(LNK,u,f.name);closeS();toast(uname(u,f.name)+' is now your partner',1);render()}
@@ -460,7 +503,7 @@ const nextCred=()=>{const d=credDues().sort((a,b)=>a.due<b.due?-1:1)[0];return d
 function payOne(p){const c=S.cr.find(x=>x.id==p.cid),a=payAmt(p);S.tx.push({id:Date.now()+Math.floor(Math.random()*1e6),type:'expense',acct:p.acct||accFor('personal'),cat:p.cat||'Shopping',amt:a,date:today(),method:c?c.name:'Credit',note:p.item+(p.months>1?' ('+(p.paid+1)+'/'+p.months+')':'')});p.paid++}
 function payCr(id){const p=S.cp.find(x=>x.id==id);if(!p)return;payOne(p);save();render()}
 function payGrp(cid,dk){S.cp.filter(p=>p.cid==cid&&rem(p)>0.004&&nextDate(p)==dk).forEach(payOne);save();render()}
-function crForm(c){return `<label>Name (e.g. Shopee PayLater)</label><input id="c_n" value="${esc(c?c.name:'')}"><label>Credit limit (₱)</label><input id="c_l" type="number" inputmode="decimal" value="${c?c.limit:''}"><label>Billing due day each month (e.g. 5)</label><input id="c_dd" type="number" min="1" max="31" value="${c&&c.dd||''}"><label>Statement cut-off day (blank = end of month)</label><input id="c_cd" type="number" min="1" max="31" value="${c&&c.cd&&c.cd<31?c.cd:''}"><p class="mu" style="font-size:12px">Purchases up to the cut-off are billed on the next due day. Fundly reminds you 3 days before and on the due date.</p>`}
+function crForm(c){return `<label>Name (e.g. Shopee PayLater)</label><input id="c_n" value="${esc(c?c.name:'')}"><label>Credit limit (₱)</label><input id="c_l" type="number" inputmode="decimal" value="${c?c.limit:''}"><label>Billing due day each month (e.g. 5)</label><input id="c_dd" type="number" min="1" max="31" value="${c&&c.dd||''}"><label>Statement cut-off day (blank = end of month)</label><input id="c_cd" type="number" min="1" max="31" value="${c&&c.cd&&c.cd<31?c.cd:''}"><p class="mu" style="font-size:12px">Purchases up to the cut-off are billed on the next due day. TallyTabby reminds you 3 days before and on the due date.</p>`}
 function openCr(){sheet(`<h2>Add credit limit</h2>${crForm()}<div class="row" style="margin-top:14px"><button class="btn" onclick="closeS()">Cancel</button><button class="btn p" onclick="addCr()">Save</button></div>`)}
 function editCr(id){const c=S.cr.find(x=>x.id==id);if(!c)return;sheet(`<h2>Edit credit line</h2>${crForm(c)}<div class="row" style="margin-top:14px"><button class="btn" onclick="closeS()">Cancel</button><button class="btn p" onclick="addCr(${id})">Save</button></div>`)}
 function addCr(id){const n=$('#c_n').value.trim(),l=parseFloat($('#c_l').value),dd=Math.min(31,parseInt($('#c_dd').value)||0),cd=Math.min(31,parseInt($('#c_cd').value)||0);if(!n||!(l>0))return;
@@ -472,7 +515,7 @@ function addUse(){const cid=+$('#u_c').value,c=S.cr.find(x=>x.id==cid),a=parseFl
 if(!c||!(a>0))return;if(a>c.limit-used(cid)+0.001){$('#u_e').textContent='Over your available limit of '+P(c.limit-used(cid));return}
 const p={id:Date.now(),cid,item:$('#u_i').value||'Purchase',amt:a,months:n,paid:0,date:dt,acct:$('#u_ac').value,cat:$('#u_cat').value},du=dueFor(c,dt);if(du)p.due=du;S.cp.push(p);save();closeS();render()}
 function openBal(){if(!S.cr.length){openCr();return}
-sheet(`<h2>Add existing balance</h2><small class="mu">For bills you already had before using Fundly, for example your December statement so far.</small><label>Credit line</label><select id="b_c" onchange="balDue()">${S.cr.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select><label>Label (e.g. Dec bill)</label><input id="b_i"><label>Balance (₱)</label><input id="b_a" type="number" inputmode="decimal"><label>Due date</label><input id="b_d" type="date">${credTag('b')}<p id="b_e" class="out"></p><div class="row" style="margin-top:14px"><button class="btn" onclick="closeS()">Cancel</button><button class="btn p" onclick="addBal()">Save</button></div>`);balDue()}
+sheet(`<h2>Add existing balance</h2><small class="mu">For bills you already had before using TallyTabby, for example your December statement so far.</small><label>Credit line</label><select id="b_c" onchange="balDue()">${S.cr.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select><label>Label (e.g. Dec bill)</label><input id="b_i"><label>Balance (₱)</label><input id="b_a" type="number" inputmode="decimal"><label>Due date</label><input id="b_d" type="date">${credTag('b')}<p id="b_e" class="out"></p><div class="row" style="margin-top:14px"><button class="btn" onclick="closeS()">Cancel</button><button class="btn p" onclick="addBal()">Save</button></div>`);balDue()}
 function balDue(){const c=S.cr.find(x=>x.id==+$('#b_c').value);$('#b_d').value=dueFor(c,today())||today()}
 function addBal(){const cid=+$('#b_c').value,a=parseFloat($('#b_a').value),d=$('#b_d').value;if(!(a>0)||!d){$('#b_e').textContent='Enter the balance and its due date.';return}
 S.cp.push({id:Date.now(),cid,item:$('#b_i').value.trim()||'Existing balance',amt:a,months:1,paid:0,date:today(),due:d,acct:$('#b_ac').value,cat:$('#b_cat').value});save();closeS();render()}
@@ -530,7 +573,7 @@ const csv=rows.map(r=>r.map(c=>'"'+String(c==null?'':c).replace(/"/g,'""')+'"').
 sheet(`<h2>Export</h2><p class="mu">Copy this and paste into Excel or Google Sheets (CSV format).</p><textarea id="csv" style="width:100%;height:180px;background:#06201a;color:#e8fff6;border-radius:12px;padding:8px"></textarea><button class="btn p" style="width:100%;margin-top:10px" onclick="closeS()">Close</button>`);$('#csv').value=csv;$('#csv').select()}
 function askNotif(){if('Notification' in window)Notification.requestPermission().then(render)}
 function checkDues(){const t=today();[...S.dues,...credDues(),...pnDues()].forEach(d=>{const n=daysTo(d.due);if(n<=3){const k=d.id+'|'+d.due+'|'+t;if(!S.seen[k]){S.seen[k]=1;save();
-try{if('Notification' in window&&Notification.permission=='granted')new Notification('Fundly',{body:`${d.name} ${P(d.amt)} ${n<0?'is overdue':n==0?'is due today':'is due in '+n+' day(s)'}`})}catch(e){}}}})}
+try{if('Notification' in window&&Notification.permission=='granted')new Notification('TallyTabby',{body:`${d.name} ${P(d.amt)} ${n<0?'is overdue':n==0?'is due today':'is due in '+n+' day(s)'}`})}catch(e){}}}})}
 
 applyTheme();render();checkDues();setInterval(checkDues,6e4);initDB();
 </script><script type="module">
@@ -539,13 +582,15 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(
 if(CFG.apiKey.startsWith('PASTE'))document.body.dataset.a='in';else try{
 const V='https://www.gstatic.com/firebasejs/10.12.2/';
 const {initializeApp}=await import(V+'firebase-app.js');
-const {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut,GoogleAuthProvider,signInWithPopup,sendPasswordResetEmail}=await import(V+'firebase-auth.js');
+const {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut,GoogleAuthProvider,signInWithPopup,sendPasswordResetEmail,verifyBeforeUpdateEmail}=await import(V+'firebase-auth.js');
 const {getFirestore,doc,setDoc,getDoc,updateDoc,collection,onSnapshot,query,where,writeBatch,deleteDoc,deleteField}=await import(V+'firebase-firestore.js');
 const app=initializeApp(CFG),auth=getAuth(app),fs=getFirestore(app);let unsubs=[];
 const msg=(p,e)=>{$('#'+p+'_m').textContent=String(e.code||e).replace('auth/','').replace(/-/g,' ')};const go=(f,p)=>f(auth,$('#'+p+'_e').value.trim().toLowerCase(),$('#'+p+'_p').value).catch(e=>msg(p,e));
 window.fbIn=(p='l')=>go(signInWithEmailAndPassword,p);
 window.fbUp=(p='l')=>{const n=$('#'+p+'_n').value.trim();if(!n){$('#'+p+'_m').textContent='Enter your name first';return}window.pendName=n;go(createUserWithEmailAndPassword,p)};window.fbGoogle=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>msg('g',e));window.fbReset=p=>{const m=$('#'+p+'_e').value.trim();if(!m){$('#'+p+'_m').textContent='Enter your email first';return}sendPasswordResetEmail(auth,m).then(()=>{$('#'+p+'_m').textContent='Reset email sent. Check your inbox.'}).catch(e=>msg(p,e))};
 window.fbOut=()=>signOut(auth);
+window.fbReset2=()=>sendPasswordResetEmail(auth,auth.currentUser.email);window.fbEmail=e=>verifyBeforeUpdateEmail(auth.currentUser,e);
+window.fbProfile=async(n,un)=>{const b=writeBatch(fs);b.update(doc(fs,'users',ME.uid),{name:n,username:un});fr.forEach(f=>b.update(doc(fs,'friendships',f.members.slice().sort().join('_')),{['names.'+ME.uid]:n}));await b.commit()};
 window.fbSet=(k,st)=>updateDoc(doc(fs,'shares',k),{status:st});
 window.fbSplit=async rows=>{const b=writeBatch(fs);rows.forEach(r=>b.set(doc(fs,'shares',r.key),r));await b.commit()};
 window.fbTag=(id,e)=>setDoc(doc(fs,'ptags',id),e);window.fbTagSet=(id,st)=>updateDoc(doc(fs,'ptags',id),{status:st});window.fbTagDel=id=>deleteDoc(doc(fs,'ptags',id));
@@ -553,10 +598,10 @@ window.fbUname=v=>updateDoc(doc(fs,'users',ME.uid),{username:v});
 window.fbAddFriend=async c=>{if(!ME||c==ME.uid)throw 0;const p=await getDoc(doc(fs,'users',c));if(!p.exists())throw 0;const id=[ME.uid,c].sort().join('_'),r=doc(fs,'friendships',id);
 if(!(await getDoc(r)).exists())await setDoc(r,{members:[ME.uid,c],names:{[ME.uid]:ME.name,[c]:p.data().name}});return p.data().name};
 onAuthStateChanged(auth,async u=>{unsubs.forEach(f=>f());unsubs=[];
-if(!u){window.fbBook=null;noUser();DB=null;own=false;ME=null;pn=[];sh=[];fr=[];pt=[];ptErr=false;UN={};window.FBU='';document.body.dataset.a='out';render();return}
+if(!u){window.fbBook=null;noUser();DB=null;own=false;ME=null;pn=[];sh=[];fr=[];pt=[];ptErr=false;UN={};NM={};window.FBU='';document.body.dataset.a='out';render();return}
 window.fbBook=null;setUser(u.uid);document.body.dataset.a='in';render();const ur=doc(fs,'users',u.uid);let ps=await getDoc(ur);
 if(!ps.exists()){await setDoc(ur,{uid:u.uid,name:window.pendName||u.displayName||u.email.split('@')[0]});ps=await getDoc(ur)}
-ME=ps.data();if(ME.username)UN[ME.uid]=ME.username;document.body.dataset.a='in';window.FBU=u.email;own=u.email.toLowerCase()==OWNER_EMAIL.toLowerCase();
+ME=ps.data();if(ME.username)UN[ME.uid]=ME.username;document.body.dataset.a='in';window.FBU=u.email;window.FBG=(u.providerData||[]).some(p=>p.providerId=='google.com')&&!(u.providerData||[]).some(p=>p.providerId=='password');own=u.email.toLowerCase()==OWNER_EMAIL.toLowerCase();
 window.fbBook=G=>{const b=writeBatch(fs);Object.keys(G).forEach(c=>{const i={};Object.keys(G[c]).forEach(k=>i[k]=G[c][k]===null?deleteField():G[c][k]);b.set(doc(fs,'books',u.uid,'c',c),{i},{merge:true})});return b.commit()};
 const me=u.uid,lb=()=>{if(UIDK!=me)return;unsubs.push(onSnapshot(collection(fs,'books',me,'c'),{includeMetadataChanges:true},s=>{if(UIDK!=me||s.metadata.fromCache||s.metadata.hasPendingWrites)return;const m={};s.docs.forEach(d=>Object.assign(m,d.data().i||{}));if(!LIVE)SY='sync';pull(m)},e=>{if(UIDK!=me)return;LIVE=false;SY=e&&e.code=='permission-denied'?'err':'off';sysPaint();setTimeout(lb,20000)}))};lb();
 DB={doc:p=>{const id=p.split('/')[1];return{set:o=>setDoc(doc(fs,'pn',id),o)}},collection:()=>({onSnapshot:(cb,er)=>onSnapshot(collection(fs,'pn'),s=>cb({docs:s.docs.map(d=>({data:()=>d.data()}))}),er)})};
@@ -577,7 +622,7 @@ if(k=='p'&&c.type=='modified'&&x.status=='confirmed')toast(o+' confirmed your pa
 if(k=='o'&&c.type=='modified'&&x.status!='confirmed')toast(p+({accepted:' confirmed ',declined:' declined ',paid:' paid, please confirm: ',received:' received '}[x.status]||' updated ')+t)});
 sn[k]=1;render();checkDues()},e=>{if(e&&e.code=='permission-denied'){ptErr=true;render()}});
 unsubs.push(tls('o','ownerId'),tls('p','partnerId'));
-unsubs.push(onSnapshot(query(collection(fs,'friendships'),where('members','array-contains',u.uid)),s=>{fr=s.docs.map(d=>d.data());render();frs().forEach(f=>getDoc(doc(fs,'users',f.uid)).then(d=>{const v=d.exists()&&d.data().username;if(v&&UN[f.uid]!=v){UN[f.uid]=v;render()}}).catch(()=>{}))},()=>{}));
+unsubs.push(onSnapshot(query(collection(fs,'friendships'),where('members','array-contains',u.uid)),s=>{fr=s.docs.map(d=>d.data());render();frs().forEach(f=>getDoc(doc(fs,'users',f.uid)).then(d=>{if(!d.exists())return;const v=d.data().username,n=d.data().name;let c=0;if(v&&UN[f.uid]!=v){UN[f.uid]=v;c=1}if(n&&NM[f.uid]!=n){NM[f.uid]=n;c=1}if(c)render()}).catch(()=>{}))},()=>{}));
 render()})}catch(e){document.body.dataset.a='in'}
 </script>
 </body></html>
